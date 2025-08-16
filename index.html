@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+<style>
+    *{
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    .holder{
+       height: 100vh;
+       width: 100%;
+       display: flex; 
+       justify-content: center;
+       align-items: center;
+
+    }
+    .cal{
+        padding: 17px; 
+        border-radius: 10px;
+        background-color: rgb(36, 35, 35);
+    
+    }
+    .cal form input{
+        width: 60px;
+        height: 60px;
+        border-radius: 10px;
+        font-size: 21px;
+        outline: 0;
+        background: transparent;
+        box-shadow:-6px -6px 15px rgb(58, 63, 63),5px 5px 15px rgb(62, 105, 105);
+        margin: 5px;
+        color: aliceblue;
+        cursor: pointer;
+    }
+   form input.displays
+    {
+        background-color: orange;
+        width: 280px;
+        text-align: right;
+        color: black;
+        font-size: 32px;
+    }
+   
+    form input.set{
+        width: 140px;
+        background-color: orange;
+        color: black;
+    }
+    form input.dis{
+        background-color: orange;
+        color: black;
+    }
+    form input.sett{
+        background-color: greenyellow;
+        color: black;
+    }
+</style>
+</head>
+<body>
+<div class="holder">
+<div class="cal">
+    <form>
+        <div class="dis">
+            <input  class="displays" type="text" name="display" >
+        </div>
+        <div>
+            <input type="button" value="00">
+            <input type="button" value="0">
+            <input type="button" value=".">
+            <input class="dis" type="button" value="+">
+        </div>
+        <div>
+            <input type="button" value="7">
+            <input type="button" value="8">
+            <input type="button" value="9">
+            <input class="dis" type="button" value="-">
+        </div>
+        <div>
+            <input type="button" value="4">
+            <input type="button" value="5">
+            <input type="button" value="6">
+            <input class="dis" type="button" value="*">
+        </div>
+        <div>
+            <input type="button" value="1">
+            <input type="button" value="2">
+            <input type="button" value="3">
+            <input class="dis" type="button" value="/">
+        </div>
+        <div>
+            <input class="sett" type="button" value="AC">
+            <input class="sett" type="button" value="DEL">
+            <input class="set" type="button" value="=">
+        </div>
+    </form>
+</div>
+</div>
+<script>
+    let input = document.getElementsByClassName('displays')[0];
+    let buttons = document.querySelectorAll('input[type="button"]');
+    let string ="";
+    let arr =Array.from(buttons);
+    arr.forEach(button => {
+        button.addEventListener('click', (a) =>{
+            let value=a.target.value;
+           
+            if(value == "="){
+                try{
+                string = eval(string);
+                input.value = string;
+                }
+                catch{
+                    input.value = "Error";
+                    string ="";
+                }
+            }
+            else if(value == "AC"){
+                string = "";
+                input.value = string;
+            }
+            else if(value == "DEL"){
+              string =string.slice(0, -1);
+              input.value=string ; 
+            }
+            else{
+             string += value;
+             input.value= string;
+            }
+        });
+    });
+</script>
+</body>
+</html>
